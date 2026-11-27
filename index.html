@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>DESTINY ÉVÉNEMENT — Choose Your Show</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700&display=swap');
+
+:root{
+ --bg:#1e1e1e;--cream:#eee9e3;--gold:#c69a39;
+ --muted:#a8a29d;--line:#48433e;--panel:#292725;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,sans-serif}
+button{font:inherit;cursor:pointer}
+header{height:85px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;position:sticky;top:0;background:#1e1e1eef;backdrop-filter:blur(12px);z-index:10}
+.logo{font-family:Cinzel,serif;font-size:23px;letter-spacing:6px;color:var(--gold)}
+.logo small{display:block;text-align:center;font:7px Inter;letter-spacing:4px}
+nav{display:flex;gap:25px}
+nav button{background:none;border:0;color:var(--cream);font-size:11px;letter-spacing:2px}
+nav button:hover{color:var(--gold)}
+main{max-width:1150px;margin:auto;padding:35px 24px 90px}
+.hidden{display:none!important}
+.hero{text-align:center;padding:75px 10px 65px}
+.hero .star{color:var(--gold);font-size:40px}
+h1{font-family:Anton,sans-serif;font-size:clamp(55px,10vw,115px);line-height:.95;margin:20px 0;letter-spacing:-2px}
+h1 span{color:var(--gold)}
+h2{font-family:Anton,sans-serif;font-size:37px;font-weight:400;margin:10px 0}
+h3{font-size:17px}
+p{color:#c5beb7;line-height:1.7}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);font-weight:800}
+.btn{background:var(--cream);color:#1c1b1a;border:0;padding:16px 25px;font-weight:900;font-size:12px;letter-spacing:2px;transition:.2s}
+.btn:hover{background:var(--gold);transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:#171717}
+.btn.outline{background:transparent;color:var(--cream);border:1px solid var(--cream)}
+.btn.small{padding:9px 13px;font-size:10px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;border-bottom:1px solid var(--line);padding-bottom:17px;margin:45px 0 22px}
+.section-title small{color:var(--gold);letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.city{
+ background:#292725;border:1px solid #514a43;padding:0;
+ text-align:left;color:var(--cream);transition:.25s;overflow:hidden;
+}
+.city:hover{border-color:var(--gold);transform:translateY(-4px)}
+.city-art{height:145px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#34302d,#161514);font-size:66px}
+.city-content{padding:20px}
+.city h3{font-family:Anton,sans-serif;font-size:31px;margin:0 0 10px;font-weight:400}
+.city-artists{font-size:12px;line-height:1.9;color:#d0c7bd}
+.city-footer{margin-top:15px;color:var(--gold);font-size:10px;letter-spacing:2px}
+.artist-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:25px 0}
+.artist{
+ border:1px solid var(--line);background:var(--panel);padding:22px;
+ cursor:pointer;text-align:left;color:var(--cream);transition:.2s;
+}
+.artist:hover,.artist.active{border-color:var(--gold);background:#332b20}
+.artist .num{font-size:10px;color:var(--gold);letter-spacing:2px}
+.artist h3{font-family:Anton,sans-serif;font-size:34px;font-weight:400;margin:10px 0}
+.artist small{color:var(--muted)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.song-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:25px}
+.song-panel{background:var(--panel);border:1px solid var(--line);padding:20px}
+.song-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff12;padding:12px 0}
+.song-row:last-child{border:0}
+.song-row input{accent-color:var(--gold);width:18px;height:18px;cursor:pointer;flex-shrink:0}
+.song-name{flex:1;font-size:13px;font-weight:600}
+.song-artist{font-size:9px;color:var(--gold);letter-spacing:1px;margin-top:4px}
+.counter{font-size:10px;color:var(--gold);letter-spacing:1px}
+.queue{min-height:180px}
+.queue-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #ffffff15}
+.queue-number{color:var(--gold);font-family:Anton;font-size:23px;width:25px}
+.queue-name{flex:1;font-size:11px;line-height:1.5}
+.queue-controls{display:flex;gap:4px}
+.queue-controls button{background:#3b342d;border:0;color:white;padding:6px 8px}
+.empty{font-size:12px;color:var(--muted);padding:25px 0}
+.bar{height:3px;background:#514a43;margin:12px 0}
+.bar div{height:100%;background:var(--gold);transition:.2s}
+.summary{background:#292725;border:1px solid var(--gold);padding:25px;margin-top:30px}
+.summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff15;font-size:12px}
+.summary-row:last-child{border:0}
+.tag{border:1px solid var(--gold);padding:6px 9px;color:var(--gold);font-size:9px;letter-spacing:2px}
+footer{text-align:center;border-top:1px solid #ffffff20;padding:35px;color:#999;font-size:10px;letter-spacing:3px}
+@media(max-width:700px){
+ header{height:70px;padding:0 15px}
+ nav{gap:8px}nav button{font-size:9px;letter-spacing:0}
+ .logo{font-size:18px}
+ main{padding:20px 14px 60px}
+ .grid,.artist-grid{grid-template-columns:1fr}
+ .song-layout{grid-template-columns:1fr}
+ .hero{padding:55px 5px}
+ .city-art{height:110px}
+ .section-title{margin-top:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">DESTINY<small>CONTROL YOUR DESTINY</small></div>
+ <nav>
+  <button onclick="goHome()">ACCUEIL</button>
+  <button onclick="goCities()">CONCERTS</button>
+  <button onclick="goSummary()">MA PROGRAMMATION</button>
+ </nav>
+</header>
+
+<main>
+
+<!-- ACCUEIL -->
+<section id="home">
+ <div class="hero">
+  <div class="star">✧</div>
+  <div class="eyebrow">DESTINY — WORLD EVENT</div>
+  <h1>CHOOSE<br>YOUR <span>SHOW.</span></h1>
+  <p>Les artistes sont prêts. La scène est à vous.<br>Choisissez les chansons qui feront vibrer votre ville.</p>
+  <button class="btn" onclick="goCities()">CHOISIR MON CONCERT →</button>
+  <p style="font-size:10px;letter-spacing:3px;margin-top:40px">6 VILLES — 12 ARTISTES — 1 EXPÉRIENCE</p>
+ </div>
+ <div class="section-title">
+  <h2>WORLD TOUR</h2>
+  <small>ÉDITION DESTINY</small>
+ </div>
+ <div class="grid">
+  <div class="city"><div class="city-art">🌍</div><div class="city-content"><h3>6 VILLES</h3><div class="city-artists">Paris • Marseille • Londres<br>Rome • Madrid • Munich</div></div></div>
+  <div class="city"><div class="city-art">♫</div><div class="city-content"><h3>VOTRE SETLIST</h3><div class="city-artists">Sélectionnez vos titres favoris et construisez l'ordre du concert.</div></div></div>
+ </div>
+</section>
+
+<!-- VILLES -->
+<section id="cities" class="hidden">
+ <div class="eyebrow">DESTINY WORLD TOUR</div>
+ <h1>CHOISISSEZ<br>VOTRE <span>VILLE.</span></h1>
+ <p>Chaque ville possède son propre concert et ses deux artistes.</p>
+ <div class="grid" id="cityGrid"></div>
+</section>
+
+<!-- CONCERT -->
+<section id="concert" class="hidden">
+ <div class="topline">
+  <button class="btn outline small" onclick="goCities()">← RETOUR AUX VILLES</button>
+  <span class="tag">DESTINY LIVE</span>
+ </div>
+ <div style="padding:35px 0 10px">
+  <div class="eyebrow" id="cityEyebrow"></div>
+  <h1 id="cityTitle"></h1>
+  <p>Construisez la programmation de votre concert. Vous êtes aux commandes.</p>
+ </div>
+ <div class="artist-grid" id="artistGrid"></div>
+ <div class="section-title">
+  <h2>VOTRE SÉLECTION</h2>
+  <small>10 TITRES MAXIMUM PAR ARTISTE</small>
+ </div>
+ <div class="song-layout">
+  <div class="song-panel">
+   <div class="topline">
+    <h3 id="catalogTitle">CATALOGUE</h3>
+    <span class="counter" id="counter">0 / 10</span>
+   </div>
+   <div class="bar"><div id="songBar" style="width:0%"></div></div>
+   <div id="songList"></div>
+  </div>
+  <div class="song-panel">
+   <div class="topline"><h3>ORDRE DU CONCERT</h3><span class="counter" id="totalCounter">0 TITRES</span></div>
+   <p style="font-size:11px">Utilisez les flèches pour modifier l'ordre des chansons.</p>
+   <div class="queue" id="queue"></div>
+   <div class="actions">
+    <button class="btn small outline" onclick="clearArtist()">VIDER CET ARTISTE</button>
+    <button class="btn small" onclick="goSummary()">VALIDER →</button>
+   </div>
+  </div>
+ </div>
+ <div class="summary">
+  <div class="eyebrow">VOTRE PROGRAMMATION</div>
+  <h2 id="selectionTitle">0 CHANSON</h2>
+  <p id="selectionInfo">Commencez par sélectionner vos titres.</p>
+  <button class="btn gold" onclick="goSummary()">VOIR MA PROGRAMMATION →</button>
+ </div>
+</section>
+
+<!-- RECAPITULATIF -->
+<section id="summary" class="hidden">
+ <button class="btn outline small" onclick="goConcert()">← RETOUR AU CONCERT</button>
+ <div style="padding:40px 0">
+  <div class="eyebrow">DESTINY — VOTRE CHOIX</div>
+  <h1>YOUR<br><span>SETLIST.</span></h1>
+  <p>Voici la programmation que vous proposez pour votre concert.</p>
+ </div>
+ <div class="summary" id="summaryContent"></div>
+ <div class="actions" style="margin-top:25px">
+  <button class="btn gold" onclick="downloadSetlist()">TÉLÉCHARGER MA SETLIST ↓</button>
+  <button class="btn outline" onclick="shareSetlist()">PARTAGER</button>
+  <button class="btn outline" onclick="goCities()">AUTRE CONCERT</button>
+ </div>
+ <p style="font-size:10px;margin-top:25px">Votre programmation est une proposition des participants, non une confirmation officielle de la programmation des artistes.</p>
+</section>
+
+</main>
+
+<footer>
+ DESTINY™ — CONTROL YOUR DESTINY<br>
+ <span style="color:#c69a39">YOUR MUSIC. YOUR ORDER. YOUR SHOW.</span>
+</footer>
+
+<script>
+const concerts = [
+ {
+  city:"PARIS",flag:"🇫🇷",country:"FRANCE",emoji:"🗼",
+  artists:[
+   {name:"Aya Nakamura",songs:[
+    "Djadja","Pookie","Copines","Jolie nana","Dégaine",
+    "Baby","Hypé","Comportement","40%","SMS"
+   ]},
+   {name:"DJ Snake",songs:[
+    "Turn Down for What","Taki Taki","Lean On","Let Me Love You",
+    "Middle","Loco Contigo","Magenta Riddim","You Know You Like It",
+    "Disco Maghreb","SG"
+   ]}
+  ]
+ },
+ {
+  city:"MARSEILLE",flag:"🇫🇷",country:"FRANCE",emoji:"🌊",
+  artists:[
+   {name:"Jul",songs:[
+    "Tchikita","Wesh alors","J'oublie tout","Bande organisée",
+    "La zone en personne","Ma jolie","Toto et Ninetta",
+    "Dans ma paranoïa","J'ai tout su","Avant la douane"
+   ]},
+   {name:"David Guetta",songs:[
+    "Titanium","I'm Good (Blue)","Memories","When Love Takes Over",
+    "Play Hard","Without You","Sexy Bitch","Love Is Gone",
+    "The World Is Mine","Baby Don't Hurt Me"
+   ]}
+  ]
+ },
+ {
+  city:"LONDRES",flag:"🇬🇧",country:"ROYAUME-UNI",emoji:"🇬🇧",
+  artists:[
+   {name:"Adele",songs:[
+    "Hello","Rolling in the Deep","Someone Like You",
+    "Set Fire to the Rain","Easy on Me","Skyfall",
+    "When We Were Young","Send My Love","Oh My God","Rumour Has It"
+   ]},
+   {name:"Dua Lipa",songs:[
+    "New Rules","Levitating","Don't Start Now","Physical",
+    "Houdini","Dance The Night","One Kiss","IDGAF",
+    "Training Season","Break My Heart"
+   ]}
+  ]
+ },
+ {
+  city:"ROME",flag:"🇮🇹",country:"ITALIE",emoji:"🏛️",
+  artists:[
+   {name:"Lady Gaga",songs:[
+    "Bad Romance","Poker Face","Just Dance","Paparazzi",
+    "Born This Way","Shallow","Alejandro","Telephone",
+    "Rain on Me","Abracadabra"
+   ]},
+   {name:"Billie Eilish",songs:[
+    "Bad Guy","Lovely","Ocean Eyes","Birds of a Feather",
+    "Happier Than Ever","Everything I Wanted","Lunch",
+    "What Was I Made For?","Therefore I Am","Wildflower"
+   ]}
+  ]
+ },
+ {
+  city:"MADRID",flag:"🇪🇸",country:"ESPAGNE",emoji:"💃",
+  artists:[
+   {name:"Shakira",songs:[
+    "Hips Don't Lie","Waka Waka","Whenever, Wherever",
+    "Chantaje","La Tortura","BZRP Music Sessions #53",
+    "She Wolf","La Bicicleta","TQG","Loca"
+   ]},
+   {name:"Bad Bunny",songs:[
+    "Tití Me Preguntó","Me Porto Bonito","Moscow Mule",
+    "Dakiti","Callaíta","Yonaguni","Ojitos Lindos",
+    "Efecto","MONACO","BAILE INoLVIDABLE"
+   ]}
+  ]
+ },
+ {
+  city:"MUNICH",flag:"🇩🇪",country:"ALLEMAGNE",emoji:"🏙️",
+  artists:[
+   {name:"The Weeknd",songs:[
+    "Blinding Lights","Starboy","The Hills","Save Your Tears",
+    "Can't Feel My Face","Die For You","Call Out My Name",
+    "I Feel It Coming","Take My Breath","Earned It"
+   ]},
+   {name:"Taylor Swift",songs:[
+    "Shake It Off","Blank Space","Cruel Summer","Anti-Hero",
+    "Love Story","You Belong With Me","Style",
+    "Enchanted","Wildest Dreams","Fortnight"
+   ]}
+  ]
+ }
+];
+
+let cityIndex=0;
+let artistIndex=0;
+let setlists={};
+
+function currentConcert(){return concerts[cityIndex]}
+function currentArtist(){return currentConcert().artists[artistIndex]}
+function currentKey(){return cityIndex+"-"+artistIndex}
+function selected(){return setlists[currentKey()]||[]}
+function save(){localStorage.setItem("destiny_setlists",JSON.stringify(setlists))}
+function load(){
+ try{setlists=JSON.parse(localStorage.getItem("destiny_setlists"))||{}}
+ catch(e){setlists={}}
+}
+
+function show(id){
+ ["home","cities","concert","summary"].forEach(x=>
+  document.getElementById(x).classList.add("hidden")
+ );
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){show("home")}
+function goCities(){renderCities();show("cities")}
+
+function renderCities(){
+ const grid=document.getElementById("cityGrid");
+ grid.innerHTML="";
+ concerts.forEach((c,i)=>{
+  const b=document.createElement("button");
+  b.className="city";
+  b.innerHTML=`
+   <div class="city-art">${c.emoji}</div>
+   <div class="city-content">
+    <div class="eyebrow">${c.flag} ${c.country}</div>
+    <h3>${c.city}</h3>
+    <div class="city-artists">${c.artists[0].name}<br>${c.artists[1].name}</div>
+    <div class="city-footer">CHOISIR CE CONCERT →</div>
+   </div>`;
+  b.onclick=()=>openConcert(i);
+  grid.appendChild(b);
+ });
+}
+
+function openConcert(i){
+ cityIndex=i;
+ artistIndex=0;
+ document.getElementById("cityEyebrow").textContent=
+  currentConcert().flag+" "+currentConcert().country+" — DESTINY LIVE";
+ document.getElementById("cityTitle").textContent=currentConcert().city;
+ renderArtists();
+ renderSongs();
+ show("concert");
+}
+
+function renderArtists(){
+ const grid=document.getElementById("artistGrid");
+ grid.innerHTML="";
+ currentConcert().artists.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.className="artist"+(artistIndex===i?" active":"");
+  b.innerHTML=`
+   <span class="num">ARTISTE 0${i+1}</span>
+   <h3>${a.name}</h3>
+   <small>${(setlists[cityIndex+"-"+i]||[]).length} / 10 CHANSONS SÉLECTIONNÉES</small>`;
+  b.onclick=()=>{
+   artistIndex=i;
+   renderArtists();
+   renderSongs();
+  };
+  grid.appendChild(b);
+ });
+}
+
+function renderSongs(){
+ const a=currentArtist();
+ const chosen=selected();
+ document.getElementById("catalogTitle").textContent=a.name.toUpperCase();
+ document.getElementById("counter").textContent=chosen.length+" / 10";
+ document.getElementById("songBar").style.width=chosen.length*10+"%";
+
+ const list=document.getElementById("songList");
+ list.innerHTML="";
+ a.songs.forEach((song,i)=>{
+  const checked=chosen.includes(song);
+  const row=document.createElement("label");
+  row.className="song-row";
+  const cb=document.createElement("input");
+  cb.type="checkbox";
+  cb.checked=checked;
+  cb.onchange=()=>toggleSong(song);
+  const name=document.createElement("span");
+  name.className="song-name";
+  name.textContent=song;
+  row.append(cb,name);
+  list.appendChild(row);
+ });
+ renderQueue();
+ updateSelectionInfo();
+ renderArtists();
+}
+
+function toggleSong(song){
+ let arr=[...selected()];
+ if(arr.includes(song)){
+  arr=arr.filter(x=>x!==song);
+ }else{
+  if(arr.length>=10){
+   alert("Maximum 10 chansons pour cet artiste !");
+   renderSongs();
+   return;
+  }
+  arr.push(song);
+ }
+ setlists[currentKey()]=arr;
+ save();
+ renderSongs();
+}
+
+function renderQueue(){
+ const q=document.getElementById("queue");
+ const arr=selected();
+ q.innerHTML="";
+ document.getElementById("totalCounter").textContent=arr.length+" TITRES";
+ if(!arr.length){
+  q.innerHTML='<div class="empty">Aucune chanson sélectionnée pour le moment.</div>';
+  return;
+ }
+ arr.forEach((song,i)=>{
+  const row=document.createElement("div");
+  row.className="queue-row";
+  const n=document.createElement("span");
+  n.className="queue-number";
+  n.textContent=String(i+1).padStart(2,"0");
+  const name=document.createElement("span");
+  name.className="queue-name";
+  name.textContent=song;
+  const controls=document.createElement("div");
+  controls.className="queue-controls";
+  const up=document.createElement("button");
+  up.textContent="↑";
+  up.disabled=i===0;
+  up.onclick=()=>moveSong(i,-1);
+  const down=document.createElement("button");
+  down.textContent="↓";
+  down.disabled=i===arr.length-1;
+  down.onclick=()=>moveSong(i,1);
+  controls.append(up,down);
+  row.append(n,name,controls);
+  q.appendChild(row);
+ });
+}
+
+function moveSong(i,dir){
+ const arr=[...selected()];
+ const target=i+dir;
+ if(target<0||target>=arr.length)return;
+ [arr[i],arr[target]]=[arr[target],arr[i]];
+ setlists[currentKey()]=arr;
+ save();
+ renderSongs();
+}
+
+function clearArtist(){
+ if(!selected().length)return;
+ if(!confirm("Supprimer toutes les chansons de cet artiste ?"))return;
+ setlists[currentKey()]=[];
+ save();
+ renderSongs();
+}
+
+function updateSelectionInfo(){
+ const total=currentConcert().artists.reduce((sum,a,i)=>
+  sum+(setlists[cityIndex+"-"+i]||[]).length,0);
+ document.getElementById("selectionTitle").textContent=
+  total+" CHANSON"+(total>1?"S":"");
+ document.getElementById("selectionInfo").textContent=
+  total===0?"Commencez par sélectionner vos titres.":
+  total+" chanson(s) sélectionnée(s) pour "+currentConcert().city+".";
+}
+
+function goConcert(){
+ show("concert");
+ renderArtists();
+ renderSongs();
+}
+
+function goSummary(){
+ const c=currentConcert();
+ let total=0;
+ let html=`
+  <div class="eyebrow">${c.flag} ${c.city} — DESTINY LIVE</div>
+  <h2>${c.artists[0].name} & ${c.artists[1].name}</h2>
+ `;
+ c.artists.forEach((a,i)=>{
+  const arr=setlists[cityIndex+"-"+i]||[];
+  total+=arr.length;
+  html+=`<div style="margin-top:25px">
+   <h3>${a.name} <span class="counter">${arr.length}/10</span></h3>`;
+  if(!arr.length){
+   html+='<p>Aucun titre sélectionné.</p>';
+  }else{
+   arr.forEach((s,j)=>{
+    html+=`<div class="summary-row"><span>${String(j+1).padStart(2,"0")} — ${escapeHTML(s)}</span><span>♪</span></div>`;
+   });
+  }
+  html+="</div>";
+ });
+ html+=`<div style="margin-top:25px;color:#c69a39;font-weight:800">${total} CHANSONS AU TOTAL</div>`;
+ document.getElementById("summaryContent").innerHTML=html;
+ show("summary");
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function downloadSetlist(){
+ const c=currentConcert();
+ let txt="DESTINY ÉVÉNEMENT — "+c.city+"\n\n";
+ c.artists.forEach((a,i)=>{
+  txt+=a.name+"\n";
+  (setlists[cityIndex+"-"+i]||[]).forEach((s,j)=>{
+   txt+=(j+1)+". "+s+"\n";
+  });
+  txt+="\n";
+ });
+ const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="destiny-"+c.city.toLowerCase()+"-setlist.txt";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function shareSetlist(){
+ const c=currentConcert();
+ let txt="Ma programmation DESTINY — "+c.city+"\n";
+ c.artists.forEach((a,i)=>{
+  txt+="\n"+a.name+":\n";
+  (setlists[cityIndex+"-"+i]||[]).forEach((s,j)=>{
+   txt+=(j+1)+". "+s+"\n";
+  });
+ });
+ if(navigator.share){
+  navigator.share({title:"DESTINY — Ma setlist",text:txt}).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(txt).then(()=>alert("Programmation copiée !"))
+  .catch(()=>alert(txt));
+ }else{
+  alert(txt);
+ }
+}
+
+load();
+</script>
+</body>
+</html>
